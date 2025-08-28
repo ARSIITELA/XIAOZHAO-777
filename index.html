@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小沼 - 个人网站</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-black': '#0F1112',
+                        'dark-navy': '#1A2332',
+                        'dark-blue-gray': '#2C3E50',
+                        'deep-blue': '#34495E',
+                        'mist-white': '#E0E2DF'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-deep-black text-mist-white font-sans overflow-hidden">
+    
+    <!-- 背景加载指示器 -->
+    <div id="loading-indicator" class="fixed inset-0 bg-deep-black bg-opacity-90 flex items-center justify-center z-[10000] transition-opacity duration-1000">
+        <div class="text-center">
+            <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-mist-white mb-4"></div>
+            <p class="text-mist-white opacity-70">背景加载中...</p>
+        </div>
+    </div>
+    
+    <!-- 背景装饰元素 -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="swamp-bg"></div>
+        <div class="reed-silhouettes"></div>
+        <div class="lotus-outlines"></div>
+    </div>
+    
+    <!-- 汉堡菜单按钮 -->
+    <button id="hamburger-btn" class="fixed top-6 left-6 z-[9999] w-12 h-12 flex flex-col justify-center items-center transition-all duration-300 bg-deep-black bg-opacity-80 rounded-lg hover:bg-opacity-100 shadow-lg">
+        <div class="hamburger-icon">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </div>
+    </button>
+    
+    <!-- 小沼标题 -->
+    <div class="fixed top-6 right-6 z-[9999]">
+        <span class="text-mist-white text-xl font-black drop-shadow-lg">小沼</span>
+    </div>
+    
+    <!-- 汉堡菜单覆盖层 -->
+    <div id="hamburger-overlay" class="fixed inset-0 z-55 bg-deep-black bg-opacity-95 backdrop-blur-md opacity-0 invisible transition-all duration-300">
+        <div class="flex items-center justify-center h-full">
+            <nav class="text-center">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-mist-white mb-2">小沼</h2>
+                    <p class="text-mist-white opacity-90">将我像纸一般铺开</p>
+                </div>
+                <ul class="space-y-6">
+                    <li><a href="#" class="hamburger-nav-item active" data-section="home">首页</a></li>
+                    <li><a href="#" class="hamburger-nav-item" data-section="resume">个人简历</a></li>
+                    <li><a href="#" class="hamburger-nav-item" data-section="works">作品</a></li>
+                    <li><a href="#" class="hamburger-nav-item" data-section="articles">文章</a></li>
+                    <li><a href="#" class="hamburger-nav-item" data-section="contact">联系方式</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+    
+    <!-- 移动端底部导航栏 -->
+    <nav class="fixed bottom-0 left-0 right-0 z-50 bg-deep-black bg-opacity-95 backdrop-blur-sm border-t border-dark-blue-gray md:hidden">
+        <div class="flex justify-around py-2">
+            <a href="#" class="mobile-nav-item active flex flex-col items-center py-2" data-section="home">
+                <i class="fas fa-home text-lg mb-1"></i>
+                <span class="text-xs">首页</span>
+            </a>
+            <a href="#" class="mobile-nav-item flex flex-col items-center py-2" data-section="resume">
+                <i class="fas fa-user text-lg mb-1"></i>
+                <span class="text-xs">简历</span>
+            </a>
+            <a href="#" class="mobile-nav-item flex flex-col items-center py-2" data-section="works">
+                <i class="fas fa-briefcase text-lg mb-1"></i>
+                <span class="text-xs">作品</span>
+            </a>
+            <a href="#" class="mobile-nav-item flex flex-col items-center py-2" data-section="articles">
+                <i class="fas fa-newspaper text-lg mb-1"></i>
+                <span class="text-xs">文章</span>
+            </a>
+            <a href="#" class="mobile-nav-item flex flex-col items-center py-2" data-section="contact">
+                <i class="fas fa-envelope text-lg mb-1"></i>
+                <span class="text-xs">联系</span>
+            </a>
+        </div>
+    </nav>
+    
+    <!-- 主内容区域 -->
+    <main class="relative z-10 h-screen">
+        
+        <!-- 首页模块 -->
+        <section id="home" class="section active flex items-center justify-center h-full">
+            <div class="home-plants"></div>
+            <div class="home-interaction"></div>
+            <div class="text-center relative z-10">
+                <h1 class="text-6xl md:text-8xl font-bold mb-8 swamp-glow">XIAOZHAO</h1>
+                <p id="enter-btn" class="text-xl md:text-2xl mb-12 text-mist-white opacity-80 cursor-pointer hover:opacity-100 transition-all duration-300 hover:scale-105">思  维  的  涟  漪  阵  阵</p>
+            </div>
+        </section>
+        
+        <!-- 个人简历模块 -->
+        <section id="resume" class="section h-full pt-20 md:pt-24 pb-20 md:pb-8">
+            <div class="container mx-auto px-6 h-full">
+                <div class="grid md:grid-cols-3 gap-8 h-full">
+                    <!-- 个人信息 -->
+                    <div class="md:col-span-1 flex flex-col items-center text-center">
+                        <div class="profile-photo mb-6"></div>
+                        <h2 class="text-2xl font-bold mb-2">庞志豪</h2>
+                        <p class="text-deep-blue mb-4">AI训练师&设计师</p>
+                        <div class="flex flex-wrap justify-center gap-2">
+                            <span class="tag">AI</span>
+                <span class="tag">视觉设计</span>
+                            <span class="tag">创意设计</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 详细信息 -->
+                    <div class="md:col-span-2">
+                        <div class="resume-tabs mb-6">
+                            <button class="tab-btn active" data-tab="intro">简介</button>
+                            <button class="tab-btn" data-tab="skills">技能</button>
+                            <button class="tab-btn" data-tab="experience">经历</button>
+                        </div>
+                        
+                        <div class="tab-content">
+                            <div id="intro" class="tab-panel active">
+                                <div class="swamp-card p-6">
+                                    <h3 class="text-xl font-semibold mb-4 text-deep-blue">个人简介</h3>
+                                    <p class="leading-relaxed cursor-pointer hover:text-deep-blue transition-colors" id="intro-content" onclick="openFullscreenModal('个人简介', this.textContent)">加载中...</p>
+                                    <div class="mt-2 text-sm text-mist-white opacity-60">
+                                        <i class="fas fa-expand-arrows-alt mr-1"></i>
+                                        点击展开全屏阅读
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="skills" class="tab-panel">
+                                <div class="swamp-card p-6">
+                                    <div class="flex justify-between items-center mb-4">
+                                        <h3 class="text-xl font-semibold text-deep-blue">专业技能</h3>
+                                        <button class="text-sm text-mist-white opacity-60 hover:opacity-100 transition-opacity" onclick="openSkillsFullscreen()">
+                                            <i class="fas fa-expand-arrows-alt mr-1"></i>
+                                            全屏查看
+                                        </button>
+                                    </div>
+                                    <div id="skills-content" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <!-- 技能列表将通过JS动态加载 -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="experience" class="tab-panel">
+                                <div class="swamp-card p-6">
+                                    <div class="flex justify-between items-center mb-4">
+                                        <h3 class="text-xl font-semibold text-deep-blue">工作经历</h3>
+                                        <button class="text-sm text-mist-white opacity-60 hover:opacity-100 transition-opacity" onclick="openExperienceFullscreen()">
+                                            <i class="fas fa-expand-arrows-alt mr-1"></i>
+                                            全屏查看
+                                        </button>
+                                    </div>
+                                    <div id="experience-content" class="space-y-4">
+                                        <!-- 经历列表将通过JS动态加载 -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 作品模块 -->
+        <section id="works" class="section h-full pt-20 md:pt-24 pb-20 md:pb-8">
+            <div class="container mx-auto px-6 h-full">
+                <h2 class="text-3xl font-bold text-center mb-8">我的作品</h2>
+                
+                <!-- 分类筛选 -->
+                <div class="flex justify-center mb-8">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">全部</button>
+                        <button class="filter-btn" data-filter="design">设计</button>
+                        <button class="filter-btn" data-filter="project">项目</button>
+                        <button class="filter-btn" data-filter="other">其他</button>
+                    </div>
+                </div>
+                
+                <!-- 作品网格 -->
+                <div id="works-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 overflow-y-auto max-h-96">
+                    <!-- 作品卡片将通过JS动态加载 -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- 文章模块 -->
+        <section id="articles" class="section h-full pt-20 md:pt-24 pb-20 md:pb-8">
+            <div class="container mx-auto px-6 h-full">
+                <h2 class="text-3xl font-bold text-center mb-8">文章分享</h2>
+                
+                <div id="articles-timeline" class="max-w-4xl mx-auto overflow-y-auto max-h-96">
+                    <!-- 文章时间轴将通过JS动态加载 -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- 联系方式模块 -->
+        <section id="contact" class="section h-full pt-20 md:pt-24 pb-20 md:pb-8">
+            <div class="container mx-auto px-6 h-full">
+                <h2 class="text-3xl font-bold text-center mb-8">联系我</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <!-- 联系表单 -->
+                    <div class="swamp-card p-6">
+                        <h3 class="text-xl font-semibold mb-6 text-deep-blue">发送消息</h3>
+                        <form id="contact-form" class="space-y-4">
+                            <div>
+                                <input type="text" id="name" placeholder="您的姓名" class="swamp-input w-full" required>
+                            </div>
+                            <div>
+                                <input type="email" id="email" placeholder="您的邮箱" class="swamp-input w-full" required>
+                            </div>
+                            <div>
+                                <textarea id="message" placeholder="留言内容" rows="4" class="swamp-input w-full resize-none" required></textarea>
+                            </div>
+                            <button type="submit" class="swamp-button w-full py-3">
+                                发送消息
+                                <i class="fas fa-paper-plane ml-2"></i>
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <!-- 社交媒体 -->
+                    <div class="swamp-card p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-semibold text-deep-blue">社交媒体</h3>
+                            <button class="text-sm text-mist-white opacity-60 hover:opacity-100 transition-opacity" onclick="openSocialFullscreen()">
+                                <i class="fas fa-expand-arrows-alt mr-1"></i>
+                                全屏查看
+                            </button>
+                        </div>
+                        <div id="social-links" class="space-y-4">
+                            <!-- 社交媒体链接将通过JS动态加载 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+    
+    <!-- 全屏阅读模态框 -->
+    <div id="fullscreen-modal" class="fixed inset-0 bg-black bg-opacity-95 backdrop-blur-sm z-[9998] hidden flex items-center justify-center p-4">
+        <div class="w-full h-full max-w-4xl flex flex-col">
+            <!-- 模态框头部 -->
+            <div class="flex justify-between items-center mb-4 px-2">
+                <h3 id="fullscreen-modal-title" class="text-xl md:text-2xl font-bold text-mist-white"></h3>
+                <button id="close-fullscreen-modal" class="text-mist-white hover:text-deep-blue transition-colors p-2">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <!-- 模态框内容 -->
+            <div class="flex-1 overflow-y-auto">
+                <div class="swamp-card p-4 md:p-6 h-full">
+                    <div id="fullscreen-modal-content" class="text-mist-white leading-relaxed">
+                        <!-- 全屏内容将通过JS动态加载 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 作品详情弹窗 -->
+    <div id="work-modal" class="fixed inset-0 bg-black bg-opacity-80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="swamp-card max-w-4xl w-full max-h-90vh overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 id="modal-title" class="text-2xl font-bold text-deep-blue"></h3>
+                <button id="close-modal" class="text-mist-white hover:text-deep-blue transition-colors">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div id="modal-content">
+                    <!-- 详情内容将通过JS动态加载 -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 数据文件 -->
+    <script src="data.js"></script>
+    <!-- 主脚本 -->
+    <script src="script.js"></script>
+    
+</body>
+</html>
